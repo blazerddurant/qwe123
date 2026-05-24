@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>黄老爸的小日常</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #faf6f0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 20px 12px 40px;
+            color: #3c3631;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #fffdf9;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(139,117,97,0.08);
+            border: 1px solid #eee8e0;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #785a48;
+        }
+
+        .owner-tag {
+            font-size: 0.85rem;
+            color: #d97706;
+            margin-top: -8px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .sub {
+            color: #71655c;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            border-left: 3px solid #cbbcb1;
+            padding-left: 12px;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #604c3e;
+        }
+
+        label {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #5a4e45;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 1rem;
+            border: 1px solid #e2d7cc;
+            border-radius: 14px;
+            background: #fffdf9;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #b8977d;
+            box-shadow: 0 0 0 3px rgba(184,151,125,0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .row > * {
+            flex: 1;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        button {
+            background: #a67c52;
+            color: #fff;
+            border: none;
+            padding: 12px 18px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background: #8c6643;
+            transform: translateY(-2px);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn-sm {
+            flex: 1;
+            font-size: 0.9rem;
+            padding: 10px;
+        }
+
+        .btn-export {
+            background: #6b8a7a;
+        }
+        .btn-export:hover {
+            background: #577365;
+        }
+
+        .btn-stat {
+            background: #7d8ea1;
+        }
+        .btn-stat:hover {
+            background: #64778c;
+        }
+
+        .stat-box {
+            background: #f7f2ec;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 16px;
+            text-align: center;
+            display: none;
+        }
+        .stat-box.show {
+            display: block;
+        }
+        .stat-text {
+            font-size: 1rem;
+            color: #4b3b31;
+            font-weight: 500;
+        }
+
+        .record-item {
+            background: #f7f2ec;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 14px;
+            border-left: 4px solid #a67c52;
+        }
+
+        .record-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .record-date {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #4b3b31;
+        }
+
+        .record-sleep {
+            background: #e9e0d8;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #785a48;
+        }
+
+        .record-diary {
+            margin: 8px 0 6px;
+            font-weight: 500;
+            color: #4b3b31;
+        }
+
+        .record-thought {
+            color: #66584d;
+            font-size: 0.9rem;
+            margin: 8px 0;
+            background: #ffffff88;
+            padding: 8px 12px;
+            border-radius: 12px;
+        }
+
+        .record-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+            justify-content: flex-end;
+        }
+
+        .edit-btn, .delete-btn {
+            background: none;
+            border: none;
+            font-size: 0.8rem;
+            padding: 6px 12px;
+            width: auto;
+            border-radius: 12px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .edit-btn {
+            color: #785a48;
+            background: #e9e0d8;
+        }
+        .delete-btn {
+            color: #b04c4e;
+            background: #fde8e8;
+        }
+
+        .empty-msg {
+            text-align: center;
+            color: #948477;
+            padding: 30px 20px;
+            background: #f3ede6;
+            border-radius: 16px;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #b8a89b;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h1>📔 小日常</h1>
+        <div class="owner-tag">⭐ 黄老爸专属记录小程序</div>
+        <div class="sub">日记 · 想法碎片 · 睡眠跟踪</div>
+
+        <!-- 新增：导出 & 统计按钮 -->
+        <div class="btn-row">
+            <button class="btn-sm btn-export" id="exportBtn">💾 导出全部日记TXT</button>
+            <button class="btn-sm btn-stat" id="statBtn">📊 本月睡眠统计</button>
+        </div>
+
+        <!-- 睡眠统计展示 -->
+        <div class="stat-box" id="statBox">
+            <div class="stat-text" id="statContent"></div>
+        </div>
+
+        <!-- 表单区域 -->
+        <div>
+            <div class="row">
+                <div style="flex:2">
+                    <label>📅 日期</label>
+                    <input type="date" id="recordDate" />
+                </div>
+                <div style="flex:1">
+                    <label>😴 睡眠时长(小时)</label>
+                    <input type="number" id="sleepHours" step="0.5" placeholder="如 7.5" />
+                </div>
+            </div>
+
+            <label>📝 日记 / 今日记录</label>
+            <textarea id="diaryText" placeholder="今天发生了什么重要的事？心情如何？"></textarea>
+
+            <label>💭 想法 / 灵感 / 碎碎念</label>
+            <textarea id="thoughtText" placeholder="任何想记下来的念头、感悟、计划..."></textarea>
+
+            <button id="saveBtn" class="btn-full">✨ 保存今日记录</button>
+        </div>
+    </div>
+
+    <!-- 历史记录列表 -->
+    <div class="card">
+        <h2>📂 历史记录</h2>
+        <div id="recordsList">
+            <div class="empty-msg">✨ 还没有记录，写第一篇日记吧～</div>
+        </div>
+    </div>
+    <footer>数据保存在你的浏览器中，不会上传服务器，安心记录。</footer>
+</div>
+
+<script>
+    const STORAGE_KEY = "daily_journal_sleep_app";
+
+    function loadEntries() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        try {
+            return JSON.parse(raw);
+        } catch(e) {
+            return [];
+        }
+    }
+
+    function saveEntries(entries) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    function renderList() {
+        const entries = loadEntries();
+        const container = document.getElementById("recordsList");
+        if (!container) return;
+
+        if (entries.length === 0) {
+            container.innerHTML = `<div class="empty-msg">📭 暂无记录，开始写下第一篇日记吧～</div>`;
+            return;
+        }
+
+        const sorted = [...entries].sort((a,b) => new Date(b.date) - new Date(a.date));
+
+        let html = "";
+        sorted.forEach(entry => {
+            const displayDate = entry.date || "未知日期";
+            const sleep = entry.sleepHours ? `${entry.sleepHours} 小时` : "未记录";
+            const diary = entry.diary || "";
+            const thought = entry.thought || "";
+
+            html += `
+                <div class="record-item">
+                    <div class="record-header">
+                        <span class="record-date">📆 ${escapeHtml(displayDate)}</span>
+                        <span class="record-sleep">💤 ${escapeHtml(sleep)}</span>
+                    </div>
+                    ${diary ? `<div class="record-diary">📖 日记：${escapeHtml(diary)}</div>` : ''}
+                    ${thought ? `<div class="record-thought">💡 想法：${escapeHtml(thought)}</div>` : ''}
+                    <div class="record-actions">
+                        <button class="edit-btn" data-date="${entry.date}">✏️ 编辑</button>
+                        <button class="delete-btn" data-date="${entry.date}">🗑️ 删除</button>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+
+        container.querySelectorAll(".edit-btn").forEach(btn => {
+            btn.onclick = () => loadEntryToForm(btn.dataset.date);
+        });
+        container.querySelectorAll(".delete-btn").forEach(btn => {
+            btn.onclick = () => {
+                const date = btn.dataset.date;
+                if(confirm(`删除 ${date} 的记录吗？`)) deleteEntryByDate(date);
+            };
+        });
+    }
+
+    function loadEntryToForm(date) {
+        const entries = loadEntries();
+        const entry = entries.find(e => e.date === date);
+        if (!entry) return;
+
+        document.getElementById("recordDate").value = entry.date;
+        document.getElementById("sleepHours").value = entry.sleepHours ?? "";
+        document.getElementById("diaryText").value = entry.diary || "";
+        document.getElementById("thoughtText").value = entry.thought || "";
+
+        document.querySelector(".card").scrollIntoView({ behavior: "smooth" });
+        alert(`✏️ 正在编辑 ${date} 的记录，修改后保存即可更新。`);
+    }
+
+    function deleteEntryByDate(date) {
+        let entries = loadEntries();
+        entries = entries.filter(e => e.date !== date);
+        saveEntries(entries);
+        renderList();
+
+        const currentDate = document.getElementById("recordDate").value;
+        if (currentDate === date) {
+            document.getElementById("sleepHours").value = "";
+            document.getElementById("diaryText").value = "";
+            document.getElementById("thoughtText").value = "";
+        }
+    }
+
+    function saveRecord() {
+        let date = document.getElementById("recordDate").value;
+        if (!date) return alert("请选择日期");
+
+        let sleepHours = document.getElementById("sleepHours").value;
+        sleepHours = sleepHours ? parseFloat(sleepHours) : null;
+
+        const diary = document.getElementById("diaryText").value.trim();
+        const thought = document.getElementById("thoughtText").value.trim();
+
+        if (!diary && !thought && sleepHours === null) {
+            return alert("至少填写日记、想法或睡眠时长中的一项～");
+        }
+
+        let entries = loadEntries();
+        const existingIndex = entries.findIndex(e => e.date === date);
+
+        const newEntry = {
+            date: date,
+            sleepHours: sleepHours,
+            diary: diary,
+            thought: thought,
+            updatedAt: new Date().toISOString()
+        };
+
+        if (existingIndex !== -1) {
+            entries[existingIndex] = newEntry;
+        } else {
+            entries.push(newEntry);
+        }
+
+        saveEntries(entries);
+        renderList();
+        alert("✅ 保存成功！");
+        document.getElementById("recordsList").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // 1. 一键导出全部日记为TXT
+    function exportAllToTxt() {
+        const entries = loadEntries();
+        if (entries.length === 0) return alert("暂无记录可导出");
+
+        let content = "========== 黄老爸的小日常 · 全部日记备份 ==========\n\n";
+        entries.sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(item=>{
+            content += `📅 日期：${item.date}\n`;
+            content += `😴 睡眠：${item.sleepHours ? item.sleepHours+'小时' : '未记录'}\n`;
+            content += `📖 日记：${item.diary || '无'}\n`;
+            content += `💡 想法：${item.thought || '无'}\n`;
+            content += "----------------------------------------\n\n";
+        });
+
+        const blob = new Blob([content], {type:"text/plain;charset=utf-8"});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `黄老爸日记备份_${new Date().toLocaleDateString()}.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    // 2. 计算本月平均睡眠
+    function calcMonthSleep() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth()+1).padStart(2,'0');
+        const entries = loadEntries();
+
+        // 筛选本月记录且有睡眠时长
+        const monthList = entries.filter(e=>{
+            if(!e.sleepHours) return false;
+            const [y,m] = e.date.split('-');
+            return y == year && m == month;
+        });
+
+        const box = document.getElementById('statBox');
+        const content = document.getElementById('statContent');
+
+        if(monthList.length === 0){
+            content.innerText = `📅 ${year}年${month}月暂无睡眠记录`;
+        }else{
+            const avg = (monthList.reduce((s,i)=>s+i.sleepHours,0)/monthList.length).toFixed(1);
+            content.innerText = `📅 ${year}年${month}月 · 平均睡眠 ${avg} 小时（共${monthList.length}天）`;
+        }
+        box.classList.toggle('show');
+    }
+
+    function setDefaultDate() {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        document.getElementById("recordDate").value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    function bindEvents() {
+        document.getElementById("saveBtn").addEventListener("click", saveRecord);
+        document.getElementById("exportBtn").addEventListener("click", exportAllToTxt);
+        document.getElementById("statBtn").addEventListener("click", calcMonthSleep);
+    }
+
+    function init() {
+        setDefaultDate();
+        bindEvents();
+        renderList();
+    }
+
+    init();
+</script>
+</body>
+</html>
